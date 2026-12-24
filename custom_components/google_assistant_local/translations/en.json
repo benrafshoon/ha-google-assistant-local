@@ -1,0 +1,26 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Google Assistant Local HTTP Server",
+        "description": "Configure the LAN-only plain HTTP webhook server used by Google Assistant local fulfillment while Home Assistant terminates TLS.",
+        "data": {
+          "port": "HTTP Port"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Google Assistant Local is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Google Assistant Local HTTP Server",
+        "data": {
+          "port": "HTTP Port"
+        }
+      }
+    }
+  }
+}
