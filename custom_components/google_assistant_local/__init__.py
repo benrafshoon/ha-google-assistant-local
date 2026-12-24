@@ -242,10 +242,6 @@ async def async_setup_entry(
             f"Unable to bind Google Assistant Local HTTP server on port {port}: {err}"
         ) from err
 
-    expected_title = f"Google Assistant Local (:{port})"
-    if entry.title != expected_title:
-        hass.config_entries.async_update_entry(entry, title=expected_title)
-
     entry.runtime_data = server
     entry.async_on_unload(
         hass.bus.async_listen_once(EVENT_HOMEASSISTANT_STOP, server.async_stop)

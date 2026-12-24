@@ -41,10 +41,9 @@ class GoogleAssistantLocalConfigFlow(ConfigFlow, domain=DOMAIN):
         self._abort_if_unique_id_configured()
 
         if user_input is not None:
-            port = int(user_input[CONF_PORT])
             return self.async_create_entry(
-                title=f"Google Assistant Local (:{port})",
-                data={CONF_PORT: port},
+                title="Google Assistant Local",
+                data={CONF_PORT: int(user_input[CONF_PORT])},
             )
 
         return self.async_show_form(
